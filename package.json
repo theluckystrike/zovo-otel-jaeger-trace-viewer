@@ -1,0 +1,288 @@
+{
+  "name": "zovo-otel-jaeger-trace-viewer",
+  "displayName": "OTel & Jaeger Trace Viewer",
+  "description": "Inspect OpenTelemetry OTLP, Jaeger and Zipkin JSON traces offline: slow spans, errors, N+1 DB calls, path leaks and secret attributes.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-otel-jaeger-trace-viewer"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-otel-jaeger-trace-viewer/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-otel-jaeger-trace-viewer#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "opentelemetry",
+    "otlp",
+    "jaeger",
+    "zipkin",
+    "tracing",
+    "distributed-tracing",
+    "spans",
+    "observability",
+    "performance",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-oteltrace.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-oteltrace.viewer",
+        "displayName": "OTel & Jaeger Trace Viewer",
+        "selector": [
+          { "filenamePattern": "*.otlp.json" },
+          { "filenamePattern": "*.otel-trace.json" },
+          { "filenamePattern": "*.jaeger.json" },
+          { "filenamePattern": "*.zipkin.json" },
+          { "filenamePattern": "*.spans.json" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoOtelTrace.openWith",
+        "title": "Open in OTel & Jaeger Trace Viewer",
+        "category": "OTel & Jaeger Trace Viewer",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "zovoOtelTrace.openSample",
+        "title": "Open the Sample .otlp.json",
+        "category": "OTel & Jaeger Trace Viewer"
+      },
+      {
+        "command": "zovoOtelTrace.openWalkthrough",
+        "title": "Get Started",
+        "category": "OTel & Jaeger Trace Viewer"
+      },
+      {
+        "command": "zovoOtelTrace.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "OTel & Jaeger Trace Viewer"
+      },
+      {
+        "command": "zovoOtelTrace.supportDeveloper",
+        "title": "Support the developer",
+        "category": "OTel & Jaeger Trace Viewer"
+      },
+      {
+        "command": "zovoOtelTrace.auditOtelTrace",
+        "title": "Audit OTel or Jaeger trace (Pro, 1 free try)",
+        "category": "OTel & Jaeger Trace Viewer"
+      },
+      {
+        "command": "zovoOtelTrace.diffOtelTrace",
+        "title": "Compare two OTel traces (Pro, 1 free try)",
+        "category": "OTel & Jaeger Trace Viewer"
+      },
+      {
+        "command": "zovoOtelTrace.exportOtelTraceInventory",
+        "title": "Export OTel trace inventory (Pro, 1 free try)",
+        "category": "OTel & Jaeger Trace Viewer"
+      },
+      {
+        "command": "zovoOtelTrace.zovoPro.auditOtelTrace",
+        "title": "Zovo Pro: Audit OTel or Jaeger trace"
+      },
+      {
+        "command": "zovoOtelTrace.zovoPro.diffOtelTrace",
+        "title": "Zovo Pro: Compare two OTel traces"
+      },
+      {
+        "command": "zovoOtelTrace.zovoPro.exportOtelTraceInventory",
+        "title": "Zovo Pro: Export OTel trace inventory"
+      },
+      {
+        "command": "zovoOtelTrace.zovoTitle.auditOtelTrace",
+        "title": "Zovo Pro: Audit OTel or Jaeger trace"
+      },
+      {
+        "command": "zovoOtelTrace.zovoTitle.diffOtelTrace",
+        "title": "Zovo Pro: Compare two OTel traces"
+      },
+      {
+        "command": "zovoOtelTrace.zovoTitle.exportOtelTraceInventory",
+        "title": "Zovo Pro: Export OTel trace inventory"
+      },
+      {
+        "command": "zovoOtelTrace.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOtelTrace.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOtelTrace.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOtelTrace.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOtelTrace.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOtelTrace.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOtelTrace.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoOtelTrace.zovoTitle.auditOtelTrace",
+          "when": "activeCustomEditorId == 'zovo-oteltrace.viewer' && config.zovoOtelTrace.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoOtelTrace.zovoTitle.diffOtelTrace",
+          "when": "activeCustomEditorId == 'zovo-oteltrace.viewer' && config.zovoOtelTrace.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoOtelTrace.zovoTitle.exportOtelTraceInventory",
+          "when": "activeCustomEditorId == 'zovo-oteltrace.viewer' && config.zovoOtelTrace.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoOtelTrace.openWith",
+          "when": "resourceFilename =~ /\\.(otlp|otel-trace|jaeger|zipkin|spans)\\.json$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoOtelTrace.zovoPro.auditOtelTrace",
+          "when": "resourceFilename =~ /\\.(otlp|otel-trace|jaeger|zipkin|spans)\\.json$/i && !explorerResourceIsFolder && config.zovoOtelTrace.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoOtelTrace.zovoPro.diffOtelTrace",
+          "when": "resourceFilename =~ /\\.(otlp|otel-trace|jaeger|zipkin|spans)\\.json$/i && !explorerResourceIsFolder && config.zovoOtelTrace.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoOtelTrace.zovoPro.exportOtelTraceInventory",
+          "when": "resourceFilename =~ /\\.(otlp|otel-trace|jaeger|zipkin|spans)\\.json$/i && !explorerResourceIsFolder && config.zovoOtelTrace.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoOtelTrace.auditOtelTrace", "when": "config.zovoOtelTrace.showProTools" },
+        { "command": "zovoOtelTrace.diffOtelTrace", "when": "config.zovoOtelTrace.showProTools" },
+        { "command": "zovoOtelTrace.exportOtelTraceInventory", "when": "config.zovoOtelTrace.showProTools" },
+        { "command": "zovoOtelTrace.zovoPro.auditOtelTrace", "when": "false" },
+        { "command": "zovoOtelTrace.zovoPro.diffOtelTrace", "when": "false" },
+        { "command": "zovoOtelTrace.zovoPro.exportOtelTraceInventory", "when": "false" },
+        { "command": "zovoOtelTrace.zovoTitle.auditOtelTrace", "when": "false" },
+        { "command": "zovoOtelTrace.zovoTitle.diffOtelTrace", "when": "false" },
+        { "command": "zovoOtelTrace.zovoTitle.exportOtelTraceInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "OTel & Jaeger Trace Viewer",
+      "properties": {
+        "zovoOtelTrace.maxFileMB": {
+          "type": "number",
+          "default": 64,
+          "minimum": 1,
+          "maximum": 512,
+          "description": "OpenTelemetry OTLP, Jaeger and Zipkin trace JSON files up to this size open in OTel & Jaeger Trace Viewer."
+        },
+        "zovoOtelTrace.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed spans, services and findings shown on one page."
+        },
+        "zovoOtelTrace.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (audit, diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoOtelTrace.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 OTLP, Jaeger or Zipkin trace files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoOtelTrace.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.oteltrace.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoOtelTrace.start",
+        "title": "Get started with OTel & Jaeger Trace Viewer",
+        "description": "Inspect OpenTelemetry OTLP, Jaeger and Zipkin JSON traces offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open an OTLP, Jaeger or Zipkin trace",
+            "description": "Click any .otlp.json, .otel-trace.json, .jaeger.json or .zipkin.json file in the Explorer, or run Open in OTel & Jaeger Trace Viewer.\n[Open the sample .otlp.json](command:zovoOtelTrace.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "An OpenTelemetry OTLP trace open in OTel & Jaeger Trace Viewer showing spans, durations, services and findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoOtelTrace.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

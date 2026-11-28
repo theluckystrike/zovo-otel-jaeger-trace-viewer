@@ -1,0 +1,20 @@
+{
+  "data": [
+    {
+      "traceID": "7b2c1a9f00112233",
+      "processes": {
+        "p1": { "serviceName": "orders-svc", "tags": [{ "key": "hostname", "value": "orders-pod-1" }] }
+      },
+      "spans": [
+        {
+          "traceID": "7b2c1a9f00112233",
+          "spanID": "aa1100",
+          "operationName": "GET /orders",
+          "duration": 145000,
+          "processID": "p1",
+          "tags": [{ "key": "http.status_code", "value": 200 }]
+        }
+      ]
+    }
+  ]
+}
